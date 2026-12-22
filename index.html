@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobFinder - Find Your Dream Job</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #202b3c;
+    }
+
+    header {
+      height: 75px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #269b65;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      margin-left: 25px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #269b65;
+    }
+
+    .container {
+      max-width: 1250px;
+      margin: 35px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 25px;
+    }
+
+    .sidebar {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      height: fit-content;
+      box-shadow: 0 3px 15px #00000008;
+    }
+
+    .sidebar h3 {
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      margin-bottom: 25px;
+    }
+
+    .filter-group h4 {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 13px;
+      color: #697386;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      accent-color: #269b65;
+      margin-right: 7px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #269b65;
+    }
+
+    .salary-label {
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .reset {
+      border: none;
+      background: none;
+      color: #269b65;
+      cursor: pointer;
+      float: right;
+    }
+
+    .main h1 {
+      font-size: 27px;
+      margin-bottom: 9px;
+    }
+
+    .subtitle {
+      color: #8993a3;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 3px 15px #00000008;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #e5e9ef;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #269b65;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .search-btn {
+      background: #269b65;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 0 25px;
+      font-weight: bold;
+    }
+
+    .search-btn:hover {
+      background: #187b4e;
+    }
+
+    .results {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: #697386;
+      font-size: 14px;
+    }
+
+    .results select {
+      border: 1px solid #e5e9ef;
+      background: white;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .job-card {
+      background: white;
+      border: 1px solid #edf0f4;
+      padding: 19px;
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px #0000000c;
+      border-color: #269b65;
+    }
+
+    .company-icon {
+      width: 42px;
+      height: 42px;
+      background: #eef8f2;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      margin-bottom: 16px;
+    }
+
+    .job-card h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .company {
+      font-size: 12px;
+      color: #8993a3;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 17px;
+    }
+
+    .tag {
+      background: #eef8f2;
+      color: #269b65;
+      padding: 5px 8px;
+      font-size: 10px;
+      border-radius: 5px;
+    }
+
+    .salary {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      color: #8993a3;
+      font-size: 11px;
+    }
+
+    .details-btn {
+      background: #269b65;
+      color: white;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    .details-btn:hover {
+      background: #187b4e;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 10px;
+      background: white;
+      border-radius: 12px;
+      color: #8993a3;
+    }
+
+    @media(max-width: 950px) {
+      .job-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      header {
+        padding: 0 18px;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+      }
+
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .search-btn {
+        padding: 13px;
+      }
+
+      .main h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JobFinder.</div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Find Jobs</a>
+    <a href="#">Companies</a>
+    <a href="#">Login</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+
+    <h3>Filters
+      <button class="reset" onclick="resetFilters()">Reset</button>
+    </h3>
+
+    <div class="filter-group">
+      <h4>Salary Range</h4>
+      <input type="range" id="salaryRange"
+        min="20000" max="200000" step="5000"
+        value="200000">
+      <div class="salary-label">
+        <span>৳20,000</span>
+        <span id="salaryValue">৳200,000</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h4>Job Type</h4>
+      <label><input type="checkbox" name="type" value="Full-Time"> Full-Time</label>
+      <label><input type="checkbox" name="type" value="Part-Time"> Part-Time</label>
+      <label><input type="checkbox" name="type" value="Remote"> Remote</label>
+      <label><input type="checkbox" name="type" value="Internship"> Internship</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Work Location</h4>
+      <label><input type="checkbox" name="location" value="Dhaka"> Dhaka</label>
+      <label><input type="checkbox" name="location" value="Chittagong"> Chittagong</label>
+      <label><input type="checkbox" name="location" value="Remote"> Remote</label>
+    </div>
+
+    <div class="filter-group">
+      <h4>Experience Level</h4>
+      <label><input type="checkbox" name="experience" value="Beginner"> Beginner</label>
+      <label><input type="checkbox" name="experience" value="Mid Level"> Mid Level</label>
+      <label><input type="checkbox" name="experience" value="Senior"> Senior</label>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <h1>Find Your Dream Job Here!</h1>
+    <p class="subtitle">
+      Discover opportunities and take the next step in your career.
+    </p>
+
+    <div class="search-box">
+      <input type="text" id="searchInput"
+        placeholder="Search job title or company...">
+
+      <input type="text" id="locationInput"
+        placeholder="Search city or location...">
+
+      <button class="search-btn" onclick="renderJobs()">Search</button>
+    </div>
+
+    <div class="results">
+      <span id="resultCount">Showing jobs</span>
+
+      <select id="sortSelect" onchange="renderJobs()">
+        <option value="newest">Newest First</option>
+        <option value="salary">Highest Salary</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+
+    <div class="job-grid" id="jobGrid"></div>
+
+  </main>
+
+</div>
+
+<script>
+  const jobs = [
+    {
+      title: "Frontend Developer",
+      company: "Google",
+      icon: "🔍",
+      salary: 120000,
+      type: "Full-Time",
+      location: "Dhaka",
+      experience: "Mid Level",
+      days: 1
+    },
+    {
+      title: "UI/UX Designer",
+      company: "Apple",
+      icon: "🍎",
+      salary: 100000,
+      type: "Full-Time",
+      location: "Dhaka",
+      experience: "Mid Level",
+      days: 2
+    },
+    {
+      title: "Product Designer",
+      company: "Spotify",
+      icon: "🎵",
+      salary: 90000,
+      type: "Remote",
+      location: "Remote",
+      experience: "Beginner",
+      days: 3
+    },
+    {
+      title: "Python Developer",
+      company: "Microsoft",
+      icon: "🪟",
+      salary: 150000,
+      type: "Full-Time",
+      location: "Chittagong",
+      experience: "Senior",
+      days: 4
+    },
+    {
+      title: "Digital Marketing Intern",
+      company: "Meta",
+      icon: "🌐",
+      salary: 25000,
+      type: "Internship",
+      location: "Dhaka",
+      experience: "Beginner",
+      days: 5
+    },
+    {
+      title: "Content Writer",
+      company: "Netflix",
+      icon: "🎬",
+      salary: 40000,
+      type: "Part-Time",
+      location: "Remote",
+      experience: "Beginner",
+      days: 6
+    },
+    {
+      title: "Backend Developer",
+      company: "Amazon",
+      icon: "📦",
+      salary: 180000,
+      type: "Full-Time",
+      location: "Dhaka",
+      experience: "Senior",
+      days: 7
+    },
+    {
+      title: "Graphic Designer",
+      company: "Adobe",
+      icon: "🎨",
+      salary: 60000,
+      type: "Remote",
+      location: "Remote",
+      experience: "Mid Level",
+      days: 8
+    },
+    {
+      title: "Junior Web Developer",
+      company: "Tech Solutions",
+      icon: "💻",
+      salary: 35000,
+      type: "Full-Time",
+      location: "Chittagong",
+      experience: "Beginner",
+      days: 9
+    }
+  ];
+
+  const jobGrid = document.getElementById("jobGrid");
+
+  function getChecked(name) {
+    return [...document.querySelectorAll(
+      `input[name="${name}"]:checked`
+    )].map(input => input.value);
+  }
+
+  function renderJobs() {
+    const search = document.getElementById("searchInput")
+      .value.toLowerCase();
+
+    const locationSearch = document.getElementById("locationInput")
+      .value.toLowerCase();
+
+    const maxSalary = Number(
+      document.getElementById("salaryRange").value
+    );
+
+    const types = getChecked("type");
+    const locations = getChecked("location");
+    const experiences = getChecked("experience");
+
+    let filtered = jobs.filter(job => {
+      const matchesSearch =
+        job.title.toLowerCase().includes(search) ||
+        job.company.toLowerCase().includes(search);
+
+      const matchesLocation =
+        job.location.toLowerCase().includes(locationSearch);
+
+      return matchesSearch &&
+        matchesLocation &&
+        job.salary <= maxSalary &&
+        (!types.length || types.includes(job.type)) &&
+        (!locations.length || locations.includes(job.location)) &&
+        (!experiences.length || experiences.includes(job.experience));
+    });
+
+    const sort = document.getElementById("sortSelect").value;
+
+    if (sort === "salary") {
+      filtered.sort((a, b) => b.salary - a.salary);
+    } else if (sort === "oldest") {
+      filtered.sort((a, b) => b.days - a.days);
+    } else {
+      filtered.sort((a, b) => a.days - b.days);
+    }
+
+    document.getElementById("resultCount").textContent =
+      `Showing ${filtered.length} available jobs`;
+
+    if (filtered.length === 0) {
+      jobGrid.innerHTML =
+        `<div class="empty">No jobs found. Try different filters.</div>`;
+      return;
+    }
+
+    jobGrid.innerHTML = filtered.map(job => `
+      <div class="job-card">
+        <div class="company-icon">${job.icon}</div>
+
+        <h3>${job.title}</h3>
+        <p class="company">${job.company} · ${job.location}</p>
+
+        <div class="tags">
+          <span class="tag">${job.type}</span>
+          <span class="tag">${job.experience}</span>
+        </div>
+
+        <p class="salary">৳${job.salary.toLocaleString("en-BD")}/month</p>
+
+        <div class="job-footer">
+          <span>Posted ${job.days} days ago</span>
+          <button class="details-btn"
+            onclick="showDetails('${job.title}', '${job.company}', '${job.location}', ${job.salary})">
+            Details
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function showDetails(title, company, location, salary) {
+    alert(
+      "Job: " + title +
+      "\nCompany: " + company +
+      "\nLocation: " + location +
+      "\nSalary: ৳" + salary.toLocaleString("en-BD") +
+      "\n\nThis is demo job information."
+    );
+  }
+
+  function resetFilters() {
+    document.querySelectorAll('input[type="checkbox"]')
+      .forEach(input => input.checked = false);
+
+    document.getElementById("salaryRange").value = 200000;
+    document.getElementById("salaryValue").textContent = "৳200,000";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("locationInput").value = "";
+    document.getElementById("sortSelect").value = "newest";
+
+    renderJobs();
+  }
+
+  document.getElementById("salaryRange")
+    .addEventListener("input", function() {
+      document.getElementById("salaryValue").textContent =
+        "৳" + Number(this.value).toLocaleString("en-BD");
+      renderJobs();
+    });
+
+  document.querySelectorAll('input[type="checkbox"]')
+    .forEach(input => input.addEventListener("change", renderJobs));
+
+  document.getElementById("searchInput")
+    .addEventListener("input", renderJobs);
+
+  document.getElementById("locationInput")
+    .addEventListener("input", renderJobs);
+
+  renderJobs();
+</script>
+
+</body>
+</html>
